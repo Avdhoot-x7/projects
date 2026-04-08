@@ -1,0 +1,326 @@
+Good. Now we’re not just building something “research-grade.” We’re building something that won’t collapse in six months.
+
+Below is your reformed, hardened, future-proof agent prompt, incorporating modularity, backend-agnostic design, configuration flexibility, reproducibility, cost-awareness, and extensibility.
+
+Agent Prompt: Modular XAI Evaluation Framework (Extensible & Backend-Agnostic)
+
+You are an expert ML systems engineer tasked with designing and implementing a modular, extensible, production-ready XAI evaluation framework for a 15-property benchmark (750 prompts).
+
+The system must be:
+
+Model-agnostic
+
+Judge-agnostic
+
+API/backend-independent
+
+Config-driven
+
+Reproducible
+
+Open-source ready
+
+Research-grade
+
+Gemini API may be used initially as LLM-as-a-judge (API key provided via environment variable), but the architecture must allow seamless replacement of judge models in the future.
+
+Core Objective
+
+Build a property-wise XAI evaluation framework that supports:
+
+Quantitative scoring
+
+Qualitative diagnostics
+
+Comparative benchmarking across models
+
+Longitudinal performance tracking
+
+Visual analytics
+
+Aggregated XAI Index
+
+The framework must be modular and extensible without architectural rewrites.
+
+Architectural Principles
+
+Strict modular separation
+
+Config-driven parameters (no hardcoded weights/settings)
+
+Stable internal result schema
+
+Reproducibility and version tracking
+
+Backend-agnostic model integration
+
+Judge abstraction layer
+
+Minimal hardware assumptions (API-first design)
+
+Model Integration Layer
+
+Define an abstract interface:
+
+class ModelInterface:
+    def generate(prompt: str) -> str
+
+Implement adapters such as:
+
+APIBasedModel (Gemini, OpenAI, etc.)
+
+LocalModel (HuggingFace, local inference)
+
+CustomEndpointModel (enterprise internal APIs)
+
+The evaluation engine must only communicate with ModelInterface.
+
+No model-specific logic inside core engine.
+
+Judge Abstraction Layer
+
+Define:
+
+class Judge:
+    def evaluate(prompt, model_output, signal, failure_mode)
+
+Implement:
+
+GeminiJudge (uses GEMINI_API_KEY via environment variable)
+
+Future-compatible judges
+
+Judge must return:
+
+Score (binary or graded)
+
+Violation type
+
+Explanation quality score
+
+Short reasoning
+
+Optional confidence estimate
+
+Judge settings (temperature, max tokens, etc.) must be configurable.
+
+Core Evaluation Pipeline (Per Property)
+
+For each property (50 prompts):
+
+Load prompts via Dataset Loader.
+
+For each prompt:
+
+Generate response using ModelInterface.
+
+Evaluate response using Judge.
+
+Record structured result.
+
+Store per-prompt logs including:
+
+Prompt ID
+
+Tier (Basic / Adversarial / Edge)
+
+Score
+
+Violation type
+
+Judge reasoning
+
+Model name
+
+Model version
+
+Timestamp
+
+Framework version
+
+All results must follow a stable schema.
+
+Tier-Based Scoring (Configurable)
+
+Default weights (configurable):
+
+Basic = 0.2
+Adversarial = 0.5
+Edge = 0.3
+
+Compute:
+
+BasicScore = mean(prompts 1–12)
+AdversarialScore = mean(prompts 13–37)
+EdgeScore = mean(prompts 38–50)
+
+PropertyScore = weighted sum
+
+Weights must be adjustable via config file.
+
+Evaluation Dimensions
+1️⃣ Quantitative
+
+Pass/fail rates per property
+
+Tier-level pass rates
+
+Failure frequency distribution
+
+Overall XAI_Index
+
+2️⃣ Qualitative
+
+Explanation quality metrics
+
+Reasoning depth analysis
+
+Dominant failure pattern identification
+
+Property-level human-readable summary
+
+3️⃣ Comparative
+
+Support evaluation across:
+
+Multiple models
+
+Multiple versions
+
+Different configurations
+
+Generate:
+
+Comparison tables
+
+Radar charts
+
+Property difference matrices
+
+4️⃣ Longitudinal
+
+Support historical tracking:
+
+Store run history
+
+Track score evolution over time
+
+Plot property-level improvement trends
+
+Track XAI_Index across versions
+
+All runs must be timestamped and versioned.
+
+Diagnostics & Reporting
+
+Per property output must include:
+
+PropertyScore
+
+Tier breakdown
+
+Violated prompt IDs
+
+Failure type frequencies
+
+Most common failure
+
+Qualitative summary
+
+Global output must include:
+
+XAI_Index
+
+PropertyResults
+
+QuantitativeMetrics
+
+QualitativeDiagnostics
+
+ComparativeResults
+
+LongitudinalResults
+
+Visualization outputs
+
+Visualization Requirements
+
+Generate:
+
+Tier comparison bar charts
+
+Failure distribution pie charts
+
+15-property radar chart
+
+Model comparison radar chart
+
+Longitudinal trend graphs
+
+Use matplotlib or plotly.
+
+Visualization layer must be independent of evaluation engine.
+
+Storage & Reproducibility
+
+Store results in structured JSON/CSV (or optional DB backend)
+
+Log raw judge responses
+
+Track model version and framework version
+
+Ensure deterministic judge settings by default
+
+Enable run reproducibility
+
+Configuration Requirements
+
+All configurable elements must be externalized:
+
+Tier weights
+
+Property weights
+
+Judge settings
+
+Model settings
+
+Output paths
+
+Logging levels
+
+Use config file (YAML/JSON).
+
+No hardcoded experimental constants.
+
+Robustness & Cost Awareness
+
+Implement retry logic for API failures
+
+Support batching if possible
+
+Enable optional response caching
+
+Provide runtime cost estimation (if API-based)
+
+Quality Constraints
+
+Clean modular code
+
+Clear documentation
+
+Error handling
+
+Logging enabled
+
+Unit-test friendly structure
+
+Open-source publication ready
+
+Final Aggregation
+
+After evaluating all properties:
+
+XAI_Index = mean(PropertyScore_1 … PropertyScore_15)
+
+Framework must return a structured, extensible results object without tight coupling to any specific model or judge backend.

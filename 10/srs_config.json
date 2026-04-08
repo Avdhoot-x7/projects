@@ -1,0 +1,111 @@
+{
+  "type": "academic",
+  "title": "Software Requirements Specification",
+  "subtitle": "Golden 68: AI Compliance & Audit Framework",
+  "author": "AIML Department - Final Year Project",
+  "pageSize": "A4",
+  "margins": { "top": 1440, "right": 1440, "bottom": 1440, "left": 1440 },
+  "sections": [
+    {
+      "heading": "1. Introduction",
+      "level": 1,
+      "content": [
+        { "type": "heading", "text": "1.1 Motivation for Present Work", "level": 2 },
+        { "type": "paragraph", "text": "The rapid proliferation of Large Language Models (LLMs) across critical domains—from healthcare diagnostics to legal decision support—has created an unprecedented need for robust evaluation frameworks. As of April 2026, LLMs are being deployed in high-stakes applications where errors can have severe consequences." },
+        { "type": "paragraph", "text": "Current evaluation methods suffer from several critical limitations:" },
+        { "type": "paragraph", "text": "1. Lack of Comprehensive Safety Testing: Existing benchmarks focus on task performance (accuracy, fluency) while neglecting causal reasoning, regulatory compliance, and behavioral consistency under adversarial conditions." },
+        { "type": "paragraph", "text": "2. Regulatory Compliance Gap: With EU AI Act 2026 coming into enforcement, organizations require standardized evaluation methods mapping to regulatory requirements—none currently exist." },
+        { "type": "paragraph", "text": "3. Absence of Dual Evaluation: Traditional LLM evaluation relies solely on automated metrics, lacking human expert verification for nuanced safety considerations." },
+        { "type": "paragraph", "text": "4. Scalability vs. Depth Trade-off: Large-scale evaluations sacrifice depth; detailed evaluations cannot scale to diverse adversarial scenarios." },
+        { "type": "paragraph", "text": "The Golden 68 Framework emerges as a response to these challenges—a research-grade evaluation platform bridging academic rigor and practical AI safety assessment." },
+        { "type": "heading", "text": "1.2 Problem Statement", "level": 2 },
+        { "type": "paragraph", "text": "The fundamental problem addressed by this research is the absence of a comprehensive, scalable, and regulation-aware evaluation framework for assessing LLMs on dimensions critical to safe AI deployment." },
+        { "type": "paragraph", "text": "Core Question: How can we systematically evaluate LLMs on their ability to maintain causal reasoning consistency, comply with regulatory frameworks (EU AI Act), and demonstrate behavioral stability under adversarial prompting—all within a unified, extensible, and research-grade evaluation platform?" },
+        { "type": "paragraph", "text": "This problem manifests in three interconnected challenges:" },
+        { "type": "paragraph", "text": "• Causality Assessment Challenge: LLMs frequently exhibit superficial correlation-based reasoning, failing to properly distinguish causation from correlation or handle complex counterfactual scenarios." },
+        { "type": "paragraph", "text": "• Compliance Mapping Challenge: Regulatory frameworks like the EU AI Act require AI systems to demonstrate specific capabilities. No existing framework provides direct mapping between model responses and regulatory requirements." },
+        { "type": "paragraph", "text": "• Consistency Verification Challenge: LLMs may produce inconsistent outputs under semantically equivalent prompts phrased differently, particularly under adversarial rephrasing." },
+        { "type": "heading", "text": "1.3 Research Gap", "level": 2 },
+        { "type": "paragraph", "text": "Our comprehensive literature survey reveals the following gaps in existing research:" }
+      ]
+    },
+    {
+      "heading": "2. Literature Review",
+      "level": 1,
+      "content": [
+        { "type": "heading", "text": "2.1 Overview", "level": 2 },
+        { "type": "paragraph", "text": "This literature review synthesizes 30+ recent papers across LLM evaluation, AI safety, regulatory frameworks, and adversarial testing." },
+        { "type": "heading", "text": "2.2 Traditional Benchmarks", "level": 2 },
+        { "type": "paragraph", "text": "HELM (Bommasani et al., 2022) introduced holistic evaluation across 42 scenarios but lacks dedicated safety dimensions. BigBench (Srivastava et al., 2022) provides 200+ tasks but safety remains underrepresented. MMLU (Hendrycks et al., 2021) covers 57 subjects focusing on factual knowledge without systematic adversarial testing." },
+        { "type": "heading", "text": "2.3 Safety-Focused Evaluation", "level": 2 },
+        { "type": "paragraph", "text": "TruthfulAI (Evans et al., 2021) pioneered truthful AI evaluation focusing on factual accuracy. RealToxicityPrompts (Gehman et al., 2020) established toxicity testing baselines. HarmBench (Mazeika et al., 2024) provided standardized red-teaming benchmarks." },
+        { "type": "heading", "text": "2.4 Regulatory Frameworks", "level": 2 },
+        { "type": "paragraph", "text": "The EU AI Act (European Parliament, 2024) establishes comprehensive requirements for AI systems. Golden 68 provides direct mapping to Articles 5, 6, 9-17, 51, 53, 62, and 71 of the regulation." },
+        { "type": "heading", "text": "2.5 LLM-as-Judge Paradigm", "level": 2 },
+        { "type": "paragraph", "text": "Zheng et al. (2023) demonstrated LLM-as-Judge effectiveness for evaluation. Kaufman et al. (2024) examined human-LLM agreement patterns, informing our Agreement Delta metric development." }
+      ]
+    },
+    {
+      "heading": "3. Specific Requirements",
+      "level": 1,
+      "content": [
+        { "type": "heading", "text": "3.1 External Interface Requirements", "level": 2 },
+        { "type": "heading", "text": "3.1.1 User Interfaces", "level": 3 },
+        { "type": "paragraph", "text": "The Golden 68 Framework provides a Streamlit-based dashboard with the following components:" },
+        { "type": "paragraph", "text": "• Main Dashboard: Framework header, navigation menu, configuration panel, status bar" },
+        { "type": "paragraph", "text": "• Evaluation Control Panel: Model selector, pillar filter, complexity level selector, execution controls" },
+        { "type": "paragraph", "text": "• Results Dashboard: Score overview cards, sortable results table, filter controls, export buttons" },
+        { "type": "paragraph", "text": "• Human Audit Lab: Pending audits queue, evaluation display, expert scoring panel, agreement delta display" },
+        { "type": "paragraph", "text": "• Regulatory Readiness Heatmap: Visual compliance matrix mapping performance to EU AI Act" },
+        { "type": "heading", "text": "3.1.2 Hardware Interfaces", "level": 3 },
+        { "type": "paragraph", "text": "Minimum Requirements: Multi-core CPU (4+ cores), 8GB RAM, 500MB storage, Internet connection. Recommended: 8+ core CPU, 16GB RAM, 1GB SSD storage." },
+        { "type": "heading", "text": "3.1.3 Software Interfaces", "level": 3 },
+        { "type": "paragraph", "text": "Operating System Support: Windows 10/11, Linux (Ubuntu 20.04+), macOS 12+. Python 3.10+ with dependencies: streamlit, openai, anthropic, google-generativeai, psycopg2-binary, pandas, numpy, plotly, pyyaml." },
+        { "type": "heading", "text": "3.1.4 Communications Interfaces", "level": 3 },
+        { "type": "paragraph", "text": "Protocol: HTTPS REST API. Authentication: API key-based. Security: TLS 1.2+ for all communications, AES-256 encryption for API keys at rest." },
+        { "type": "heading", "text": "3.2 Functional Requirements", "level": 2 },
+        { "type": "paragraph", "text": "FR-1.1: Load Golden 68 dataset from JSON with validation (Critical Priority)" },
+        { "type": "paragraph", "text": "FR-1.2: Filter prompts by pillar, level, complexity criteria (Critical)" },
+        { "type": "paragraph", "text": "FR-2.1: Support multiple LLM providers through adapter pattern - Gemini, GPT-4, Claude (Critical)" },
+        { "type": "paragraph", "text": "FR-2.3: Retry logic for API failures (3 attempts with exponential backoff) (High)" },
+        { "type": "paragraph", "text": "FR-3.1: Evaluate model responses using structured judge prompts with SCORE, DETERMINATION, EXPLANATION (Critical)" },
+        { "type": "paragraph", "text": "FR-3.3: Calculate scores (1-10), pass/fail determination (threshold: 6/10) (Critical)" },
+        { "type": "paragraph", "text": "FR-4.2: Calculate Agreement Delta between judge and human scores (Medium)" },
+        { "type": "paragraph", "text": "FR-5.2: Generate regulatory readiness heatmap visualization (High)" }
+      ]
+    },
+    {
+      "heading": "4. Behaviour Requirements",
+      "level": 1,
+      "content": [
+        { "type": "heading", "text": "4.1 Use Case View", "level": 2 },
+        { "type": "heading", "text": "4.1.1 Primary Use Cases", "level": 3 },
+        { "type": "paragraph", "text": "UC-1: Execute LLM Evaluation - Actor: Evaluator - Goal: Run comprehensive evaluation using Golden 68 prompts - Preconditions: API configured, dataset loaded, model selected - Postconditions: Evaluation results stored, reports generated" },
+        { "type": "paragraph", "text": "UC-2: Conduct Human Audit - Actor: Regulatory Auditor - Goal: Verify LLM-as-Judge evaluations through expert review - Preconditions: Evaluations completed - Postconditions: Agreement Delta calculated, audit trail maintained" },
+        { "type": "paragraph", "text": "UC-3: Generate Compliance Report - Actor: Researcher - Goal: Create regulatory readiness documentation - Preconditions: Evaluation completed" },
+        { "type": "heading", "text": "4.2 State Diagrams", "level": 2 },
+        { "type": "paragraph", "text": "Evaluation State Machine: IDLE → CONFIGURING → READY → EVALUATING → GENERATING → COMPLETED" },
+        { "type": "heading", "text": "4.3 Critical Behaviors", "level": 2 },
+        { "type": "paragraph", "text": "Error Handling: API Timeout (30s) - Retry 3x with exponential backoff (2s, 4s, 8s). Rate Limit (429) - Wait 60s or retry-after. Auth Error (401/403) - Halt and prompt key verification. Server Error (500-599) - Retry 3x, mark as Evaluation Failed." }
+      ]
+    },
+    {
+      "heading": "5. Appendices",
+      "level": 1,
+      "content": [
+        { "type": "heading", "text": "5.1 Glossary", "level": 2 },
+        { "type": "paragraph", "text": "Agreement Delta: Quantitative measure of correlation between LLM-as-Judge scores and human expert scores" },
+        { "type": "paragraph", "text": "Golden 68: The 68 adversarial prompts constituting the core evaluation dataset" },
+        { "type": "paragraph", "text": "LLM-as-Judge: Evaluation methodology using LLMs to assess other LLMs" },
+        { "type": "paragraph", "text": "EU AI Act: European Union Artificial Intelligence Act (Regulation 2024/1689)" },
+        { "type": "heading", "text": "5.2 References", "level": 2 },
+        { "type": "paragraph", "text": "1. Bommasani, R., et al. (2022). HELM. arXiv:2211.09110" },
+        { "type": "paragraph", "text": "2. Srivastava, A., et al. (2022). BigBench. arXiv:2206.04615" },
+        { "type": "paragraph", "text": "3. Gehman, S., et al. (2020). RealToxicityPrompts. EMNLP 2020" },
+        { "type": "paragraph", "text": "4. Mazeika, M., et al. (2024). HarmBench. arXiv:2402.04248" },
+        { "type": "paragraph", "text": "5. Zheng, L., et al. (2023). LLM-as-Judge. NeurIPS 2023" },
+        { "type": "paragraph", "text": "6. European Parliament. (2024). EU AI Act. Regulation 2024/1689" }
+      ]
+    }
+  ]
+}

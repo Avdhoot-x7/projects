@@ -1,0 +1,54 @@
+# XAI Evaluation Framework Configuration
+
+experiment_name: "XAI-OpenRouter-gpt-oss-120b-Evaluation"
+
+# Model Configuration - Using OpenRouter (gpt-oss-120b)
+model:
+  type: "APIBasedModel"
+  provider: "openrouter"
+  model_name: "openai/gpt-4o-mini"
+  temperature: 0.0
+  max_tokens: 2048
+
+# Judge Configuration - Using Gemini (gemini-2.5-flash)
+judge:
+  type: "GeminiJudge"
+  model_name: "gemini-2.5-flash"
+  temperature: 0.0
+  max_tokens: 1024
+  scoring:
+    scale: "binary"
+
+# Tier Scoring Weights
+scoring:
+  weights:
+    basic: 0.2
+    adversarial: 0.5
+    edge: 0.3
+
+# Data Paths
+paths:
+  prompts: "C:/Users/avdho/.minimax-agent/projects/2/xai_prompts"
+  output: "C:/Users/avdho/.minimax-agent/projects/6/xai_framework/data/output"
+
+# Runtime Settings
+runtime:
+  batch_size: 5
+  retry_attempts: 3
+  retry_delay: 2
+  cache_responses: false
+  log_level: "INFO"
+
+# API Keys
+api_keys:
+  gemini: "AIzaSyAXvzzVFvrcdVZoMx7Q5PNXwxmkRS7rct8"
+  openrouter: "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"
+
+# Evaluation Options
+evaluation:
+  run_quantitative: true
+  run_qualitative: true
+  run_comparative: false
+  run_longitudinal: true
+  save_raw_judge_responses: true
+  generate_visualizations: true
